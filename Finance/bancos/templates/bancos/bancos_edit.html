@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block titulo %} 
+    Bancos
+{% endblock %}
+{% block conteudo %}
+<main>
+    <div class="container-fluid px-4">
+        <h1 class="mt-4">editar banco: {{banco}}</h1>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item active">Bancos</li>
+        </ol>
+
+        <div class="card mb-4">
+            
+            <div class="card-body">
+                
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="insertModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">adicionar banco</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form method="post" action="{% url 'bancos_insert' %}">
+            {% csrf_token %}
+        <div class="modal-body">
+            <div class="mb-3">
+                <label for="exampleFormControlInput1" class="form-label">código do banco</label>
+                <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="ex: 001" name="codigo">
+              </div>
+              <div class="mb-3">
+                <label for="exampleFormControlInput1" class="form-label">nome do banco</label>
+                <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="ex: banco do brasil" name="nome">
+              </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-success">salvar</button>
+        </div>
+       </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
